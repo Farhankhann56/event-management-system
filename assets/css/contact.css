@@ -1,0 +1,336 @@
+/* ═══════════════════════════════════════════════════
+   GDC Events Portal — contact.css
+   ═══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0A1628; --navy-mid: #0F2044; --navy-card: #112250;
+  --blue: #1E5EFF; --blue-light: #4D87FF; --cyan: #00D4FF;
+  --white: #FFFFFF; --gray-300: #B0BCDA; --gray-500: #6B7A9E;
+  --glass-bg: rgba(255,255,255,0.05); --glass-border: rgba(255,255,255,0.10);
+  --radius: 16px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+/* ── NAVBAR (same as about) ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 6%;
+  background: rgba(10,22,40,0.85); backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--glass-border); transition: all .3s;
+}
+.nav-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.5rem; font-weight: 800;
+  background: linear-gradient(90deg, var(--white), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--cyan); -webkit-text-fill-color: var(--cyan); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--gray-300); text-decoration: none; font-size: .93rem; font-weight: 500; transition: color .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+.nav-actions { display: flex; gap: 12px; align-items: center; }
+.btn-ghost {
+  padding: 9px 22px; border-radius: 8px; font-size: .9rem; font-weight: 600;
+  border: 1px solid var(--glass-border); background: transparent;
+  color: var(--white); cursor: pointer; text-decoration: none; transition: all .2s;
+}
+.btn-ghost:hover { background: var(--glass-bg); border-color: var(--blue-light); }
+.btn-primary {
+  padding: 9px 22px; border-radius: 8px; font-size: .9rem; font-weight: 600;
+  background: var(--blue); color: var(--white); border: none;
+  cursor: pointer; text-decoration: none; transition: all .25s;
+}
+.btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(30,94,255,.35); }
+
+/* ── PAGE HERO ── */
+.page-hero {
+  min-height: 52vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 140px 6% 80px;
+  position: relative; overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(30,94,255,.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(0,212,255,.10) 0%, transparent 60%),
+    var(--navy);
+}
+.page-hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.page-hero-content { position: relative; z-index: 1; max-width: 660px; }
+.page-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(30,94,255,.15); border: 1px solid rgba(30,94,255,.3);
+  padding: 7px 18px; border-radius: 50px; font-size: .82rem;
+  font-weight: 600; color: var(--cyan); margin-bottom: 24px;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.page-hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800; line-height: 1.15; margin-bottom: 20px;
+}
+.page-hero h1 .accent {
+  background: linear-gradient(90deg, var(--blue-light), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.page-hero p { font-size: 1.05rem; color: var(--gray-300); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+
+/* ── SECTION ── */
+section { padding: 90px 6%; }
+.section-label {
+  font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--cyan); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 800;
+  margin-bottom: 14px; line-height: 1.25;
+}
+.section-sub { color: var(--gray-300); font-size: 1rem; max-width: 520px; line-height: 1.7; }
+
+/* ── CONTACT MAIN SECTION ── */
+.contact-section { background: var(--navy); }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: 50px; align-items: start;
+}
+
+/* left: info cards */
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+.contact-info-card {
+  background: var(--navy-card); border: 1px solid var(--glass-border);
+  border-radius: var(--radius); padding: 24px;
+  display: flex; gap: 16px; align-items: flex-start; transition: all .25s;
+}
+.contact-info-card:hover { border-color: rgba(30,94,255,.4); transform: translateX(4px); }
+.contact-info-icon {
+  width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.contact-info-title { font-weight: 700; font-size: .92rem; margin-bottom: 4px; }
+.contact-info-text { font-size: .85rem; color: var(--gray-300); line-height: 1.6; }
+.contact-info-text a { color: var(--cyan); text-decoration: none; }
+.contact-info-text a:hover { text-decoration: underline; }
+
+/* social row */
+.contact-socials-card {
+  background: var(--navy-card); border: 1px solid var(--glass-border);
+  border-radius: var(--radius); padding: 24px; margin-top: 4px;
+}
+.contact-socials-card h4 { font-weight: 700; font-size: .9rem; margin-bottom: 14px; color: var(--gray-300); }
+.contact-social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.contact-social-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 10px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--gray-300); text-decoration: none; font-size: .82rem; font-weight: 600;
+  transition: all .2s;
+}
+.contact-social-btn:hover { color: var(--white); }
+.contact-social-btn.fb:hover  { border-color: #1877f2; background: rgba(24,119,242,.1); }
+.contact-social-btn.ig:hover  { border-color: #e1306c; background: rgba(225,48,108,.1); }
+.contact-social-btn.li:hover  { border-color: #0a66c2; background: rgba(10,102,194,.1); }
+.contact-social-btn.tw:hover  { border-color: #1da1f2; background: rgba(29,161,242,.1); }
+
+/* right: form card */
+.contact-form-card {
+  background: var(--navy-card); border: 1px solid var(--glass-border);
+  border-radius: var(--radius); padding: 36px;
+}
+.contact-form-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.2rem; font-weight: 800; margin-bottom: 6px;
+}
+.contact-form-card p { font-size: .87rem; color: var(--gray-500); margin-bottom: 28px; }
+
+/* form */
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--gray-300); margin-bottom: 8px; }
+.input-wrap { position: relative; }
+.input-wrap .input-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--gray-500); font-size: .9rem; pointer-events: none;
+}
+.input-wrap.textarea-wrap .input-icon { top: 16px; transform: none; }
+.input-wrap input,
+.input-wrap select,
+.input-wrap textarea {
+  width: 100%; padding: 12px 14px 12px 42px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--glass-border);
+  border-radius: 10px; color: var(--white); font-size: .9rem;
+  font-family: 'Inter', sans-serif; outline: none; transition: all .25s;
+}
+.input-wrap textarea { padding-left: 14px; resize: vertical; min-height: 120px; }
+.input-wrap input::placeholder,
+.input-wrap textarea::placeholder { color: var(--gray-500); }
+.input-wrap input:focus,
+.input-wrap select:focus,
+.input-wrap textarea:focus {
+  border-color: var(--blue-light); background: rgba(30,94,255,.08);
+  box-shadow: 0 0 0 3px rgba(30,94,255,.15);
+}
+.input-wrap:focus-within .input-icon { color: var(--blue-light); }
+.input-wrap select option { background: var(--navy-mid); }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-checkbox { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; margin-bottom: 22px; }
+.form-checkbox input[type="checkbox"] { display: none; }
+.checkbox-box {
+  width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; margin-top: 2px;
+  border: 2px solid var(--glass-border); background: transparent;
+  display: flex; align-items: center; justify-content: center; transition: all .2s;
+}
+.form-checkbox input[type="checkbox"]:checked ~ .checkbox-box-wrap .checkbox-box,
+.checkbox-box.checked { background: var(--blue); border-color: var(--blue); }
+.form-checkbox span { font-size: .84rem; color: var(--gray-300); line-height: 1.5; }
+.form-checkbox span a { color: var(--cyan); text-decoration: none; }
+.btn-submit-full {
+  width: 100%; padding: 14px; border-radius: 10px; background: var(--blue);
+  color: var(--white); font-size: 1rem; font-weight: 700; border: none; cursor: pointer;
+  transition: all .25s; font-family: 'Inter', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn-submit-full:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(30,94,255,.35); }
+
+/* success message */
+.success-msg {
+  display: none; text-align: center; padding: 40px 20px;
+}
+.success-msg.show { display: block; }
+.success-icon {
+  width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 20px;
+  background: rgba(0,212,160,.12); border: 1px solid rgba(0,212,160,.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; color: #00D4A0;
+}
+.success-msg h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+.success-msg p { color: var(--gray-300); font-size: .9rem; line-height: 1.7; }
+
+/* ── FAQ SECTION ── */
+.faq-section { background: var(--navy-mid); }
+.faq-header { text-align: center; margin-bottom: 50px; }
+.faq-header .section-sub { margin: 0 auto; }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; margin: 0 auto; }
+.faq-item {
+  background: var(--navy-card); border: 1px solid var(--glass-border);
+  border-radius: 14px; overflow: hidden; transition: border-color .2s;
+}
+.faq-item:hover { border-color: rgba(30,94,255,.3); }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 20px 22px; cursor: pointer; font-weight: 600; font-size: .92rem;
+}
+.faq-q i { color: var(--cyan); font-size: .85rem; transition: transform .3s; flex-shrink: 0; }
+.faq-item.open .faq-q i { transform: rotate(180deg); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s;
+  font-size: .87rem; color: var(--gray-300); line-height: 1.7;
+}
+.faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+
+/* ── MAP SECTION ── */
+.map-section { background: var(--navy); padding: 0 6% 90px; }
+.map-wrap {
+  background: var(--navy-card); border: 1px solid var(--glass-border);
+  border-radius: 20px; overflow: hidden; height: 340px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.map-placeholder {
+  text-align: center; color: var(--gray-500);
+}
+.map-placeholder i { font-size: 3rem; color: var(--blue-light); margin-bottom: 14px; }
+.map-placeholder h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: var(--white); }
+.map-placeholder p { font-size: .85rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--glass-border);
+  padding: 60px 6% 30px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px; margin-bottom: 50px;
+}
+.footer-brand p { color: var(--gray-500); font-size: .88rem; line-height: 1.7; margin-top: 14px; max-width: 260px; }
+.footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-300); font-size: .85rem; text-decoration: none; transition: all .2s;
+}
+.social-btn:hover { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.footer-col h4 { font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 700; margin-bottom: 18px; font-size: .95rem; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a { color: var(--gray-500); font-size: .87rem; text-decoration: none; transition: color .2s; }
+.footer-col ul a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid var(--glass-border); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { color: var(--gray-500); font-size: .83rem; }
+
+/* reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  .contact-form-card { padding: 24px; }
+}
+
+/* ── GDC EVENTS PORTAL LOGO ── */
+.nav-logo {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.logo-gdc {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(135deg, #1E5EFF, #00D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+.logo-divider {
+  color: rgba(255,255,255,0.25);
+  font-weight: 300;
+  font-size: 1.2rem;
+  margin: 0 3px;
+  -webkit-text-fill-color: rgba(255,255,255,0.25);
+}
+.logo-events {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  letter-spacing: 0.5px;
+}
